@@ -79,10 +79,14 @@ export default function Navbar() {
               )}
             </div>
             <div className="flex flex-col">
-              <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-foreground transition-colors duration-300">
+              <span className={`font-display font-extrabold text-lg sm:text-xl tracking-tight transition-colors duration-300 ${
+                scrolled ? 'text-foreground' : 'text-white'
+              }`}>
                 {schoolData.general.name}
               </span>
-              <span className="text-[10px] font-sans font-medium text-muted-text uppercase tracking-widest leading-none">
+              <span className={`text-[10px] font-sans font-medium uppercase tracking-widest leading-none transition-colors duration-300 ${
+                scrolled ? 'text-muted-text' : 'text-white/70'
+              }`}>
                 {schoolData.general.slogan}
               </span>
             </div>
@@ -95,7 +99,11 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className="px-3 py-2 rounded-lg font-sans font-medium text-sm text-foreground/80 hover:text-primary hover:bg-primary/5 transition-all duration-200"
+                className={`px-3 py-2 rounded-lg font-sans font-medium text-sm transition-all duration-200 ${
+                  scrolled
+                    ? 'text-foreground/80 hover:text-primary hover:bg-primary/5'
+                    : 'text-white/80 hover:text-white hover:bg-white/10'
+                }`}
               >
                 {link.name}
               </a>
@@ -105,11 +113,16 @@ export default function Navbar() {
           {/* Action Buttons (Toggle & Apply Now) */}
           <div className="hidden xl:flex items-center space-x-4">
             <button
+              type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-xl border border-card-border bg-card-bg hover:bg-primary/5 text-foreground hover:text-primary transition-all duration-200"
+              className={`p-2 rounded-xl border transition-colors duration-150 ${
+                scrolled
+                  ? 'border-card-border bg-card-bg hover:bg-primary/5 text-foreground hover:text-primary'
+                  : 'border-white/20 bg-white/10 hover:bg-white/20 text-white'
+              }`}
               aria-label="Toggle Theme"
             >
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+              {theme === 'dark' ? <Sun size={18} className="pointer-events-none" /> : <Moon size={18} className="pointer-events-none" />}
             </button>
             <a
               href="#admissions"
@@ -123,18 +136,28 @@ export default function Navbar() {
           {/* Mobile Menu Actions */}
           <div className="flex xl:hidden items-center space-x-2.5 relative z-50">
             <button
+              type="button"
               onClick={toggleTheme}
-              className="w-12 h-12 rounded-xl border border-card-border bg-card-bg text-foreground active:text-primary active:bg-primary/5 transition-colors duration-150 flex items-center justify-center cursor-pointer select-none"
+              className={`w-12 h-12 rounded-xl border transition-colors duration-75 flex items-center justify-center cursor-pointer select-none active:text-primary active:bg-primary/5 ${
+                scrolled
+                  ? 'border-card-border bg-card-bg text-foreground'
+                  : 'border-white/20 bg-white/10 text-white active:bg-white/20'
+              }`}
               aria-label="Toggle Theme"
             >
-              {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+              {theme === 'dark' ? <Sun size={20} className="pointer-events-none" /> : <Moon size={20} className="pointer-events-none" />}
             </button>
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="w-12 h-12 rounded-xl border border-card-border bg-card-bg text-foreground active:text-primary active:bg-primary/5 transition-colors duration-150 flex items-center justify-center cursor-pointer select-none"
+              className={`w-12 h-12 rounded-xl border transition-colors duration-75 flex items-center justify-center cursor-pointer select-none active:text-primary active:bg-primary/5 ${
+                scrolled
+                  ? 'border-card-border bg-card-bg text-foreground'
+                  : 'border-white/20 bg-white/10 text-white active:bg-white/20'
+              }`}
               aria-label="Open Menu"
             >
-              {isOpen ? <X size={22} /> : <Menu size={22} />}
+              {isOpen ? <X size={22} className="pointer-events-none" /> : <Menu size={22} className="pointer-events-none" />}
             </button>
           </div>
         </div>
