@@ -40,7 +40,7 @@ export default function WhyChooseUs() {
   };
 
   return (
-    <section className="py-24 relative overflow-hidden bg-gradient-to-b from-blue-50/50 to-white dark:from-slate-900/20 dark:to-transparent">
+    <section className="py-24 relative overflow-hidden bg-white dark:bg-[#0d1426]/20">
       {/* Decorative vectors */}
       <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none z-0" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full filter blur-3xl pointer-events-none" />

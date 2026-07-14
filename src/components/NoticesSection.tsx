@@ -73,7 +73,7 @@ export default function NoticesSection() {
   });
 
   return (
-    <section id="notices" className="py-24 relative overflow-hidden bg-gradient-to-b from-blue-50/50 to-white dark:from-slate-900/20 dark:to-transparent">
+    <section id="notices" className="py-24 relative overflow-hidden bg-white dark:bg-[#0d1426]/20">
       {/* Background patterns */}
       <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none z-0" />
       <div className="absolute top-1/2 left-0 w-80 h-80 bg-secondary/5 rounded-full filter blur-3xl pointer-events-none" />
