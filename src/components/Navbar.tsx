@@ -124,14 +124,14 @@ export default function Navbar() {
           <div className="flex xl:hidden items-center space-x-2.5 relative z-50">
             <button
               onClick={toggleTheme}
-              className="w-12 h-12 rounded-xl border border-card-border bg-card-bg text-foreground hover:text-primary transition-all duration-200 flex items-center justify-center cursor-pointer select-none active:scale-95"
+              className="w-12 h-12 rounded-xl border border-card-border bg-card-bg text-foreground active:text-primary active:bg-primary/5 transition-colors duration-150 flex items-center justify-center cursor-pointer select-none"
               aria-label="Toggle Theme"
             >
               {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
             </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="w-12 h-12 rounded-xl border border-card-border bg-card-bg text-foreground hover:text-primary transition-all duration-200 flex items-center justify-center cursor-pointer select-none active:scale-95"
+              className="w-12 h-12 rounded-xl border border-card-border bg-card-bg text-foreground active:text-primary active:bg-primary/5 transition-colors duration-150 flex items-center justify-center cursor-pointer select-none"
               aria-label="Open Menu"
             >
               {isOpen ? <X size={22} /> : <Menu size={22} />}

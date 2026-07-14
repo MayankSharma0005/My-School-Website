@@ -16,9 +16,15 @@ export default function CustomCursor() {
   const cursorYSpring = useSpring(cursorY, springConfig);
 
   useEffect(() => {
-    // Custom cursor only applies to hover-capable desktop devices (prevents touch screen conflicts)
+    // Disable completely on any touch-capable device, mobile screen, or non-hover device
+    const isTouch = 'ontouchstart' in window || (navigator && navigator.maxTouchPoints > 0);
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
     const supportsHover = window.matchMedia('(hover: hover)').matches;
-    if (!supportsHover) return;
+
+    if (isTouch || isMobile || !supportsHover) {
+      setIsVisible(false);
+      return;
+    }
 
     setIsVisible(true);
     document.documentElement.classList.add('custom-cursor-active');
