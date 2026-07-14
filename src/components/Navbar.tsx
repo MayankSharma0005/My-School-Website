@@ -34,21 +34,33 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    setIsOpen(false);
-    const targetElement = document.querySelector(href);
-    if (targetElement) {
-      const offset = 80; // height of navbar
-      const elementPosition = targetElement.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
+  const handleLinkClick = (
+  e: React.MouseEvent<HTMLAnchorElement>,
+  href: string
+) => {
+  e.preventDefault();
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
-    }
-  };
+  // Close menu
+  setIsOpen(false);
+
+  // Wait until drawer animation finishes
+  setTimeout(() => {
+    const element = document.querySelector(href);
+
+    if (!element) return;
+
+    const navbarHeight = 80;
+    const y =
+      element.getBoundingClientRect().top +
+      window.scrollY -
+      navbarHeight;
+
+    window.scrollTo({
+      top: y,
+      behavior: "smooth",
+    });
+  }, 300);
+};
 
   return (
     <header
