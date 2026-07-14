@@ -16,9 +16,9 @@ export default function CustomCursor() {
   const cursorYSpring = useSpring(cursorY, springConfig);
 
   useEffect(() => {
-    // Custom cursor only applies to hover-capable desktop devices
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
-    if (isMobile) return;
+    // Custom cursor only applies to hover-capable desktop devices (prevents touch screen conflicts)
+    const supportsHover = window.matchMedia('(hover: hover)').matches;
+    if (!supportsHover) return;
 
     setIsVisible(true);
     document.documentElement.classList.add('custom-cursor-active');

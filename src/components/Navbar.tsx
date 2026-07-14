@@ -103,7 +103,7 @@ export default function Navbar() {
           </nav>
 
           {/* Action Buttons (Toggle & Apply Now) */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden xl:flex items-center space-x-4">
             <button
               onClick={toggleTheme}
               className="p-2 rounded-xl border border-card-border bg-card-bg hover:bg-primary/5 text-foreground hover:text-primary transition-all duration-200"
@@ -121,20 +121,20 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Menu Actions */}
-          <div className="flex xl:hidden items-center space-x-3">
+          <div className="flex xl:hidden items-center space-x-2.5 relative z-50">
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-xl border border-card-border bg-card-bg text-foreground hover:text-primary transition-all duration-200"
+              className="w-12 h-12 rounded-xl border border-card-border bg-card-bg text-foreground hover:text-primary transition-all duration-200 flex items-center justify-center cursor-pointer select-none active:scale-95"
               aria-label="Toggle Theme"
             >
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+              {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
             </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-xl border border-card-border bg-card-bg text-foreground hover:text-primary transition-all duration-200"
+              className="w-12 h-12 rounded-xl border border-card-border bg-card-bg text-foreground hover:text-primary transition-all duration-200 flex items-center justify-center cursor-pointer select-none active:scale-95"
               aria-label="Open Menu"
             >
-              {isOpen ? <X size={20} /> : <Menu size={20} />}
+              {isOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
