@@ -353,11 +353,12 @@ export const schoolData: SchoolData = {
     },
   ],
   events: [
-    { id: 'e1', title: 'Cultural Program', date: '08 Mar', color: '#8e44ad' },
-    { id: 'e2', title: 'Annual Sports Day', date: '20 Mar', color: '#FBBF24' },
-    { id: 'e3', title: 'Final Exam Start', date: '01 Apr', color: '#2563EB' },
-    { id: 'e4', title: 'Admission Deadline', date: '30 Apr', color: '#c0392b' },
-    { id: 'e5', title: 'Summer Vacation', date: '15 May', color: '#27ae60' },
+    { id: 'e1', title: 'Teacher\'s Day Celebration', date: '05 Sep', color: '#8e44ad' },
+    {id:'e6' , title:'PTM' , date:'12 sep' , color:'#5E1670'},
+    { id: 'e2', title: 'Mid-Term Examinations', date: '15 Sep', color: '#2563EB' },
+    { id: 'e3', title: 'Parent-Teacher Meeting', date: '26 Sep', color: '#FBBF24' },
+    { id: 'e4', title: 'Gandhi Jayanti Holiday', date: '02 Oct', color: '#27ae60' },
+    { id: 'e5', title: 'Annual Sports Meet', date: '15 Oct', color: '#c0392b' },
   ],
   gallery: [
     { id: 'g1', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.11%20PM%20(1).jpeg`, title: 'Cultural Group Dance', category: 'celebrations' },

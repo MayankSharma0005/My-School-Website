@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bell, Calendar, Megaphone, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { schoolData, NoticeItem } from '@/data/schoolData';
@@ -8,9 +8,27 @@ import { schoolData, NoticeItem } from '@/data/schoolData';
 export default function NoticesSection() {
   const [filter, setFilter] = useState<string>('All');
   
-  // Dynamic Month & Year state (default: March 2026 matching initial mockup notices)
-  const [currentMonth, setCurrentMonth] = useState<number>(2); // March (0-indexed: 2)
+  // Dynamic Month & Year state (initialized to live date on mount)
+  const [currentMonth, setCurrentMonth] = useState<number>(2); // Fallback March (0-indexed: 2)
   const [currentYear, setCurrentYear] = useState<number>(2026);
+  const [today, setToday] = useState<{ day: number; month: number; year: number } | null>(null);
+
+  useEffect(() => {
+    const now = new Date();
+    setCurrentMonth(now.getMonth());
+    setCurrentYear(now.getFullYear());
+    setToday({
+      day: now.getDate(),
+      month: now.getMonth(),
+      year: now.getFullYear(),
+    });
+  }, []);
+
+  const handleJumpToToday = () => {
+    const now = new Date();
+    setCurrentMonth(now.getMonth());
+    setCurrentYear(now.getFullYear());
+  };
 
   const categories = ['All', 'Important', 'Exam', 'Event', 'Holiday', 'General'];
 
@@ -169,17 +187,27 @@ export default function NoticesSection() {
 
           {/* Right Side: Interactive Calendar & Event Cards */}
           <div className="lg:col-span-5 space-y-6">
-            <h3 className="font-display font-bold text-lg text-foreground flex items-center space-x-2">
-              <Calendar size={20} className="text-primary" />
-              <span>Event Calendar</span>
-            </h3>
+            <div className="flex items-center justify-between">
+              <h3 className="font-display font-bold text-lg text-foreground flex items-center space-x-2">
+                <Calendar size={20} className="text-primary" />
+                <span>Event Calendar</span>
+              </h3>
+              <button
+                type="button"
+                onClick={handleJumpToToday}
+                className="px-2.5 py-1 rounded-md border border-primary/20 bg-primary/10 text-primary text-xs font-semibold hover:bg-primary/20 transition-colors cursor-pointer"
+              >
+                Today
+              </button>
+            </div>
 
             {/* Calendar Widget */}
             <div className="p-6 rounded-school-lg border border-card-border bg-card-bg backdrop-blur-md shadow-premium">
               <div className="flex items-center justify-between border-b border-card-border pb-4 mb-4">
                 <button 
+                  type="button"
                   onClick={handlePrevMonth}
-                  className="p-1.5 rounded-lg border border-card-border bg-background hover:bg-primary/5 text-muted-text hover:text-primary transition-colors"
+                  className="p-1.5 rounded-lg border border-card-border bg-background hover:bg-primary/5 text-muted-text hover:text-primary transition-colors cursor-pointer"
                 >
                   <ChevronLeft size={16} />
                 </button>
@@ -188,8 +216,9 @@ export default function NoticesSection() {
                   <span>{monthName} {currentYear}</span>
                 </h4>
                 <button 
+                  type="button"
                   onClick={handleNextMonth}
-                  className="p-1.5 rounded-lg border border-card-border bg-background hover:bg-primary/5 text-muted-text hover:text-primary transition-colors"
+                  className="p-1.5 rounded-lg border border-card-border bg-background hover:bg-primary/5 text-muted-text hover:text-primary transition-colors cursor-pointer"
                 >
                   <ChevronRight size={16} />
                 </button>
@@ -210,14 +239,17 @@ export default function NoticesSection() {
                 {/* Days */}
                 {Array.from({ length: daysInMonth }).map((_, idx) => {
                   const day = idx + 1;
-                  const isToday = day === 14 && currentMonth === 2 && currentYear === 2026; // Highlight March 14, 2026 mockup date
+                  const isToday = today !== null &&
+                    day === today.day &&
+                    currentMonth === today.month &&
+                    currentYear === today.year;
                   const eventInfo = eventDays[day];
                   return (
                     <div
                       key={day}
                       className={`relative py-2 flex items-center justify-center rounded-lg transition-colors cursor-pointer group ${
                         isToday
-                          ? 'bg-primary text-white font-extrabold shadow-md'
+                          ? 'bg-primary text-white font-extrabold shadow-md ring-2 ring-primary/40'
                           : 'hover:bg-primary/5'
                       }`}
                       title={eventInfo?.map(e => e.title).join(', ')}
