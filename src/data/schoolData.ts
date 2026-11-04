@@ -222,7 +222,7 @@ export const schoolData: SchoolData = {
     name: 'Mrs. Radhika Sharma',
     title: 'Principal, N.S. Academy of Education',
     message: '"Education is not the filling of a vessel, but the kindling of a flame. At N.S. Academy, we strive each day to light that flame in every child who walks through our doors. Our commitment is to provide a nurturing space where students excel academically while growing into compassionate, value-driven citizens."',
-    avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=300&h=300', // Premium profile photo
+    avatarUrl: '', // Premium profile photo
   },
   vision: 'To be a beacon of excellence — an institution that develops globally competent, morally sound individuals who contribute meaningfully to society and the nation.',
   mission: 'Providing holistic education through innovative teaching, strong values, and a nurturing environment — inspiring every student to reach their highest potential.',
