@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "add-album": "node scripts/generate-album.js"
   },
   "dependencies": {
     "embla-carousel-react": "^8.6.0",

@@ -93,7 +93,7 @@ export interface EventAlbum {
   eventName: string;        // e.g. "Annual Sports Day 2026"
   date: string;             // e.g. "15 Oct 2026"
   folder: string;           // e.g. "Class V" | "Class VI-VIII" | "School-Wide"
-  folderColor: string;      // Tailwind color accent hex
+  folderColor: string;      // Hex color accent e.g. "#2563EB"
   coverUrl: string;         // Cover photo URL
   media: MediaItem[];
 }

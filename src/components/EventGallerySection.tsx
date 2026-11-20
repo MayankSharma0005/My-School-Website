@@ -4,7 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X, ChevronLeft, ChevronRight, FolderOpen, Image as ImageIcon,
-  Video, CalendarDays, ArrowLeft, Play,
+  Video, CalendarDays, ArrowLeft, Play, Download,
 } from 'lucide-react';
 import { schoolData, EventAlbum, MediaItem } from '@/data/schoolData';
 
@@ -46,14 +46,28 @@ function Lightbox({
           {index + 1} / {items.length} —{' '}
           <span className="text-white capitalize">{item.title}</span>
         </span>
-        <button
-          type="button"
-          onClick={onClose}
-          className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-          aria-label="Close"
-        >
-          <X size={20} />
-        </button>
+        <div className="flex items-center space-x-2">
+          {/* Download button — only for non-YouTube items */}
+          {!isYouTube(item.url) && (
+            <a
+              href={item.url}
+              download
+              className="flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-primary/20 border border-primary/40 text-primary hover:bg-primary hover:text-white transition-colors text-xs font-semibold cursor-pointer"
+              title="Download"
+            >
+              <Download size={15} />
+              <span className="hidden sm:inline">Download</span>
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            aria-label="Close"
+          >
+            <X size={20} />
+          </button>
+        </div>
       </div>
 
       {/* Main stage */}
@@ -222,30 +236,46 @@ function AlbumDetailView({
       transition={{ duration: 0.3 }}
     >
       {/* Back button + album title */}
-      <div className="flex items-center space-x-3 mb-8">
-        <button
-          type="button"
-          onClick={onBack}
-          className="flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-semibold transition-colors cursor-pointer"
-        >
-          <ArrowLeft size={14} />
-          <span>All Albums</span>
-        </button>
-        <div>
-          <h3 className="font-display font-bold text-lg text-white leading-tight">
-            {album.eventName}
-          </h3>
-          <div className="flex items-center space-x-2 mt-0.5">
-            <span
-              className="px-2 py-0.5 rounded-md text-white text-[10px] font-bold uppercase"
-              style={{ backgroundColor: album.folderColor + 'cc' }}
-            >
-              {album.folder}
-            </span>
-            <span className="text-slate-500 text-xs">{album.date}</span>
-            <span className="text-slate-600 text-xs">·</span>
-            <span className="text-slate-500 text-xs">{album.media.length} items</span>
+      <div className="flex items-center justify-between mb-8 gap-3 flex-wrap">
+        <div className="flex items-center space-x-3">
+          <button
+            type="button"
+            onClick={onBack}
+            className="flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <ArrowLeft size={14} />
+            <span>All Albums</span>
+          </button>
+          <div>
+            <h3 className="font-display font-bold text-lg text-white leading-tight">
+              {album.eventName}
+            </h3>
+            <div className="flex items-center space-x-2 mt-0.5">
+              <span
+                className="px-2 py-0.5 rounded-md text-white text-[10px] font-bold uppercase"
+                style={{ backgroundColor: album.folderColor + 'cc' }}
+              >
+                {album.folder}
+              </span>
+              <span className="text-slate-500 text-xs">{album.date}</span>
+              <span className="text-slate-600 text-xs">·</span>
+              <span className="text-slate-500 text-xs">{album.media.length} items</span>
+            </div>
           </div>
+        </div>
+
+        {/* Download All — only works for local/self-hosted files */}
+        <div className="flex items-center space-x-2">
+          <span className="text-slate-500 text-xs hidden sm:inline">Download individual files from lightbox →</span>
+          <a
+            href={album.coverUrl}
+            download
+            className="flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-primary/20 border border-primary/40 text-primary hover:bg-primary hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+            title="Download cover photo"
+          >
+            <Download size={14} />
+            <span>Cover Photo</span>
+          </a>
         </div>
       </div>
 
@@ -254,47 +284,66 @@ function AlbumDetailView({
         {album.media.map((item, idx) => (
           <div
             key={item.id}
-            onClick={() => setLightboxIndex(idx)}
-            className="break-inside-avoid relative overflow-hidden rounded-xl border border-slate-700/60 bg-slate-800/60 cursor-pointer group hover:border-primary/40 hover:shadow-xl transition-all duration-300"
+            className="break-inside-avoid relative overflow-hidden rounded-xl border border-slate-700/60 bg-slate-800/60 group hover:border-primary/40 hover:shadow-xl transition-all duration-300"
           >
-            {item.type === 'video' ? (
-              <div className="relative">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.thumbnail || item.url.replace('/embed/', '/vi/').replace('?', '/hqdefault.jpg?')}
-                  alt={item.title}
-                  loading="lazy"
-                  className="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500"
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                />
-                <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/30 transition-colors duration-300">
-                  <div className="p-3 rounded-full bg-primary/90 text-white shadow-lg">
-                    <Play size={22} fill="white" />
+            {/* Clickable media area */}
+            <div
+              onClick={() => setLightboxIndex(idx)}
+              className="cursor-pointer"
+            >
+              {item.type === 'video' ? (
+                <div className="relative">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.thumbnail || item.url.replace('/embed/', '/vi/').replace('?', '/hqdefault.jpg?')}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500"
+                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/30 transition-colors duration-300">
+                    <div className="p-3 rounded-full bg-primary/90 text-white shadow-lg">
+                      <Play size={22} fill="white" />
+                    </div>
                   </div>
                 </div>
-              </div>
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={item.url}
-                alt={item.title}
-                loading="lazy"
-                className="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-500"
-              />
-            )}
-
-            {/* Hover caption */}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
-              <p className="text-white text-xs font-semibold line-clamp-2">{item.title}</p>
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={item.url}
+                  alt={item.title}
+                  loading="lazy"
+                  className="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+              )}
             </div>
 
-            {/* Video badge */}
-            {item.type === 'video' && (
-              <span className="absolute top-2 right-2 flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-black/70 text-yellow-400 text-[10px] font-bold">
-                <Video size={10} />
-                <span>Video</span>
-              </span>
-            )}
+            {/* Bottom action bar — title + download */}
+            <div className="flex items-center justify-between px-3 py-2 bg-slate-900/80 border-t border-slate-700/50">
+              <p className="text-slate-300 text-xs font-medium truncate flex-1 mr-2">
+                {item.title}
+              </p>
+              <div className="flex items-center space-x-1 shrink-0">
+                {item.type === 'video' && (
+                  <span className="flex items-center space-x-0.5 text-yellow-400 text-[10px] font-bold mr-1">
+                    <Video size={10} />
+                    <span>Video</span>
+                  </span>
+                )}
+                {!isYouTube(item.url) && (
+                  <a
+                    href={item.url}
+                    download
+                    onClick={e => e.stopPropagation()}
+                    className="p-1.5 rounded-lg bg-primary/15 hover:bg-primary text-primary hover:text-white transition-colors cursor-pointer"
+                    title="Download"
+                    aria-label="Download"
+                  >
+                    <Download size={13} />
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
         ))}
       </div>
