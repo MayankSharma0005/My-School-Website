@@ -7,6 +7,7 @@ import AcademicsSection from '@/components/AcademicsSection';
 import AdmissionSection from '@/components/AdmissionSection';
 import NoticesSection from '@/components/NoticesSection';
 import GallerySection from '@/components/GallerySection';
+import EventGallerySection from '@/components/EventGallerySection';
 import TestimonialsCarousel from '@/components/TestimonialsCarousel';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
@@ -23,6 +24,7 @@ export default function Home() {
         <AdmissionSection />
         <NoticesSection />
         <GallerySection />
+        <EventGallerySection />
         <TestimonialsCarousel />
         <ContactSection />
       </main>

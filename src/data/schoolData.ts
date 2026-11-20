@@ -77,6 +77,27 @@ export interface GalleryItem {
   category: 'campus' | 'events' | 'sports' | 'classrooms' | 'celebrations' | 'news';
 }
 
+// ── Event Albums (class/group-wise folders) ──────────────────────────────────
+export type MediaType = 'image' | 'video';
+
+export interface MediaItem {
+  id: string;
+  type: MediaType;
+  url: string;         // image src OR video src / YouTube embed URL
+  thumbnail?: string;  // optional thumbnail for videos
+  title: string;
+}
+
+export interface EventAlbum {
+  id: string;
+  eventName: string;        // e.g. "Annual Sports Day 2026"
+  date: string;             // e.g. "15 Oct 2026"
+  folder: string;           // e.g. "Class V" | "Class VI-VIII" | "School-Wide"
+  folderColor: string;      // Tailwind color accent hex
+  coverUrl: string;         // Cover photo URL
+  media: MediaItem[];
+}
+
 export interface TestimonialItem {
   id: string;
   name: string;
@@ -132,6 +153,7 @@ export interface SchoolData {
   notices: NoticeItem[];
   events: SchoolEvent[];
   gallery: GalleryItem[];
+  eventAlbums: EventAlbum[];
   testimonials: TestimonialItem[];
   faculty: FacultyItem[];
   busRoutes: BusRoute[];
@@ -372,6 +394,66 @@ export const schoolData: SchoolData = {
     { id: 'g9', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.13%20PM%20(1).jpeg`, title: 'Annual School Inspection', category: 'campus' },
     { id: 'g10', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.14%20PM.jpeg`, title: 'Honoring Dignitaries', category: 'events' },
   ],
+
+  // ── Event Albums — Add your class-wise event folders here ──────────────────
+  // HOW TO ADD A NEW ALBUM:
+  //   1. Copy one of the album objects below and paste it at the end of the array.
+  //   2. Update: id (unique), eventName, date, folder (class name), coverUrl.
+  //   3. Inside media[], add photos with type:'image' and videos with type:'video'.
+  //   4. For YouTube videos, use the embed URL: 'https://www.youtube.com/embed/VIDEO_ID'
+  eventAlbums: [
+    {
+      id: 'album-1',
+      eventName: 'Annual Sports Day 2026',
+      date: '15 Oct 2026',
+      folder: 'School-Wide',
+      folderColor: '#2563EB',
+      coverUrl: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.09%20PM%20(1).jpeg`,
+      media: [
+        { id: 'm1', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.09%20PM%20(1).jpeg`, title: 'Opening Ceremony March Past' },
+        { id: 'm2', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.11%20PM%20(1).jpeg`, title: 'Inter-House Relay Race' },
+        { id: 'm3', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.14%20PM.jpeg`, title: 'Prize Distribution Ceremony' },
+      ],
+    },
+    {
+      id: 'album-2',
+      eventName: 'Cultural Program 2026',
+      date: '08 Mar 2026',
+      folder: 'Class VI–VIII',
+      folderColor: '#8e44ad',
+      coverUrl: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.11%20PM.jpeg`,
+      media: [
+        { id: 'm4', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.11%20PM.jpeg`, title: 'Solo Instrumental Performance' },
+        { id: 'm5', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.12%20PM%20(2).jpeg`, title: 'Classical Dance Performance' },
+        { id: 'm6', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.12%20PM.jpeg`, title: 'Girls Dance Troupe' },
+      ],
+    },
+    {
+      id: 'album-3',
+      eventName: 'Republic Day Celebration',
+      date: '26 Jan 2026',
+      folder: 'Class I–V',
+      folderColor: '#27ae60',
+      coverUrl: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.12%20PM%20(1).jpeg`,
+      media: [
+        { id: 'm7', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.12%20PM%20(1).jpeg`, title: 'Student Performers on Stage' },
+        { id: 'm8', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.09%20PM.jpeg`, title: 'Morning Assembly Speech' },
+      ],
+    },
+    {
+      id: 'album-4',
+      eventName: 'Annual Inspection Visit',
+      date: '14 Mar 2026',
+      folder: 'School-Wide',
+      folderColor: '#FBBF24',
+      coverUrl: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.13%20PM%20(1).jpeg`,
+      media: [
+        { id: 'm9', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.13%20PM%20(1).jpeg`, title: 'Annual School Inspection' },
+        { id: 'm10', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.14%20PM%20(1).jpeg`, title: 'Honored Chief Guest Arrival' },
+      ],
+    },
+  ],
+
   testimonials: [
     {
       id: 't1',
