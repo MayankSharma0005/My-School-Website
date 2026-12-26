@@ -341,7 +341,7 @@ export const schoolData: SchoolData = {
       month: 'Jan',
       title: 'Annual Day Celebration & Republic Day ',
       description: 'Annual Fest of School will be held on 26 Jan',
-      category: 'Holiday',
+      category: 'Event',
     },
     {
       id: 'n5',
@@ -359,7 +359,7 @@ export const schoolData: SchoolData = {
     // { id: 'e2', title: 'Mid-Term Examinations', date: '15 Sep', color: '#2563EB' },
     { id: 'e3', title: 'Annual Function & Republic Day', date: '26 Jan', color: '#FBBF24' },
     { id: 'e4', title: 'Final Exams for session 2026-27', date: '3 Mar', color: '#27ae60' },
-    { id: 'e5', title: 'New Session 2027-28', date: '5 Apr', color: '#c0392b' },
+    { id: 'e5', title: 'New Session 2027-28', date: '1 Apr', color: '#c0392b' },
   ],
   gallery: [
     { id: 'g1', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.11%20PM%20(1).jpeg`, title: 'Cultural Group Dance', category: 'celebrations' },
