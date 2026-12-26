@@ -77,27 +77,6 @@ export interface GalleryItem {
   category: 'campus' | 'events' | 'sports' | 'classrooms' | 'celebrations' | 'news';
 }
 
-// ── Event Albums (class/group-wise folders) ──────────────────────────────────
-export type MediaType = 'image' | 'video';
-
-export interface MediaItem {
-  id: string;
-  type: MediaType;
-  url: string;         // image src OR video src / YouTube embed URL
-  thumbnail?: string;  // optional thumbnail for videos
-  title: string;
-}
-
-export interface EventAlbum {
-  id: string;
-  eventName: string;        // e.g. "Annual Sports Day 2026"
-  date: string;             // e.g. "15 Oct 2026"
-  folder: string;           // e.g. "Class V" | "Class VI-VIII" | "School-Wide"
-  folderColor: string;      // Hex color accent e.g. "#2563EB"
-  coverUrl: string;         // Cover photo URL
-  media: MediaItem[];
-}
-
 export interface TestimonialItem {
   id: string;
   name: string;
@@ -153,7 +132,6 @@ export interface SchoolData {
   notices: NoticeItem[];
   events: SchoolEvent[];
   gallery: GalleryItem[];
-  eventAlbums: EventAlbum[];
   testimonials: TestimonialItem[];
   faculty: FacultyItem[];
   busRoutes: BusRoute[];
@@ -219,9 +197,9 @@ export const schoolData: SchoolData = {
       id: 'infra',
       title: 'Infrastructure',
       content: [
-        '🖥️ Smart Classrooms: 50+ digitally equipped rooms with interactive learning boards.',
+        '🖥️ Smart Classrooms:  Digitally equipped rooms with interactive learning boards.',
         '🔬 Science Labs: Advanced Physics, Chemistry, and Biology laboratories.',
-        '💻 Computer Lab: 150+ high-speed computers with up-to-date modern software.',
+        '💻 Computer Lab:  high-speed computers with up-to-date modern software.',
         // '📚 Library: 15,000+ physical books & online e-resources.',
         '🏃 Sports Ground: Multi-sports playground for football, cricket, and athletics.',
         '🎨 Art & Music Studio: Dedicated creative spaces equipped with instruments and art supplies.',
@@ -337,50 +315,51 @@ export const schoolData: SchoolData = {
       id: 'n1',
       date: '14',
       month: 'Mar',
-      title: 'Admission for 2026–27 Open',
-      description: 'Online applications are being accepted for all classes from Nursery to Class VII. Last date for submission is 30th April 2026.',
+      title: 'Admission for 2027–28 Open',
+      description: 'Online applications are being accepted for all classes from Nursery to Class VII. Last date for submission is 30th April 2027.',
       category: 'Important',
     },
     {
       id: 'n2',
       date: '01',
       month: 'Apr',
-      title: 'Commencement of Session 2026–27',
-      description: 'Classes for the new academic session 2026-27 will officially commence on 1st April. School bus services will operate as per standard schedules.',
+      title: 'Commencement of Session 2027–28',
+      description: 'Classes for the new academic session 2027-28 will officially commence on 1st April. School bus services will operate as per standard schedules.',
       category: 'Event',
     },
     {
       id: 'n3',
       date: '10',
-      month: 'Apr',
-      title: 'Annual Exam Schedule Released',
-      description: 'Final examination timetable for Classes I–VII is now available on the portal. Please download the PDF and help children prepare accordingly.',
+      month: 'Jan',
+      title: 'Annual Exam Schedule ',
+      description: 'Final examination timetable for Classes I–VII will be available on the portal. Please download the PDF and help children prepare accordingly.',
       category: 'Exam',
     },
     {
       id: 'n4',
-      date: '14',
-      month: 'Apr',
-      title: 'Holiday – Dr. Ambedkar Jayanti',
-      description: 'School academic block, labs, and office offices will remain closed on 14th April on account of Dr. B.R. Ambedkar Jayanti.',
+      date: '26',
+      month: 'Jan',
+      title: 'Annual Day Celebration & Republic Day ',
+      description: 'Annual Fest of School will be held on 26 Jan',
       category: 'Holiday',
     },
     {
       id: 'n5',
-      date: '25',
-      month: 'Apr',
-      title: 'Parent-Teacher Meeting (PTM)',
-      description: 'PTM is scheduled for all grades on 25th April from 9:00 AM to 12:30 PM. Academic performance cards will be shared and discussed.',
-      category: 'General',
+      date: '30',
+      month: 'Dec',
+      title: 'Winter Break',
+      description: 'From 30 Dec Winter break will start till 14 Jan 2027',
+      category: 'Holiday',
     },
+    
   ],
   events: [
-    { id: 'e1', title: 'Teacher\'s Day Celebration', date: '05 Sep', color: '#8e44ad' },
-    {id:'e6' , title:'PTM' , date:'12 sep' , color:'#5E1670'},
-    { id: 'e2', title: 'Mid-Term Examinations', date: '15 Sep', color: '#2563EB' },
-    { id: 'e3', title: 'Parent-Teacher Meeting', date: '26 Sep', color: '#FBBF24' },
-    { id: 'e4', title: 'Gandhi Jayanti Holiday', date: '02 Oct', color: '#27ae60' },
-    { id: 'e5', title: 'Annual Sports Meet', date: '15 Oct', color: '#c0392b' },
+    // { id: 'e1', title: 'Teacher\'s Day Celebration', date: '05 Sep', color: '#8e44ad' },
+    // {id:'e6' , title:'PTM' , date:'12 sep' , color:'#5E1670'},
+    // { id: 'e2', title: 'Mid-Term Examinations', date: '15 Sep', color: '#2563EB' },
+    { id: 'e3', title: 'Annual Function & Republic Day', date: '26 Jan', color: '#FBBF24' },
+    { id: 'e4', title: 'Final Exams for session 2026-27', date: '3 Mar', color: '#27ae60' },
+    { id: 'e5', title: 'New Session 2027-28', date: '5 Apr', color: '#c0392b' },
   ],
   gallery: [
     { id: 'g1', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.11%20PM%20(1).jpeg`, title: 'Cultural Group Dance', category: 'celebrations' },
@@ -394,66 +373,6 @@ export const schoolData: SchoolData = {
     { id: 'g9', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.13%20PM%20(1).jpeg`, title: 'Annual School Inspection', category: 'campus' },
     { id: 'g10', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.14%20PM.jpeg`, title: 'Honoring Dignitaries', category: 'events' },
   ],
-
-  // ── Event Albums — Add your class-wise event folders here ──────────────────
-  // HOW TO ADD A NEW ALBUM:
-  //   1. Copy one of the album objects below and paste it at the end of the array.
-  //   2. Update: id (unique), eventName, date, folder (class name), coverUrl.
-  //   3. Inside media[], add photos with type:'image' and videos with type:'video'.
-  //   4. For YouTube videos, use the embed URL: 'https://www.youtube.com/embed/VIDEO_ID'
-  eventAlbums: [
-    {
-      id: 'album-1',
-      eventName: 'Annual Sports Day 2026',
-      date: '15 Oct 2026',
-      folder: 'School-Wide',
-      folderColor: '#2563EB',
-      coverUrl: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.09%20PM%20(1).jpeg`,
-      media: [
-        { id: 'm1', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.09%20PM%20(1).jpeg`, title: 'Opening Ceremony March Past' },
-        { id: 'm2', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.11%20PM%20(1).jpeg`, title: 'Inter-House Relay Race' },
-        { id: 'm3', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.14%20PM.jpeg`, title: 'Prize Distribution Ceremony' },
-      ],
-    },
-    {
-      id: 'album-2',
-      eventName: 'Cultural Program 2026',
-      date: '08 Mar 2026',
-      folder: 'Class VI–VIII',
-      folderColor: '#8e44ad',
-      coverUrl: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.11%20PM.jpeg`,
-      media: [
-        { id: 'm4', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.11%20PM.jpeg`, title: 'Solo Instrumental Performance' },
-        { id: 'm5', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.12%20PM%20(2).jpeg`, title: 'Classical Dance Performance' },
-        { id: 'm6', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.12%20PM.jpeg`, title: 'Girls Dance Troupe' },
-      ],
-    },
-    {
-      id: 'album-3',
-      eventName: 'Republic Day Celebration',
-      date: '26 Jan 2026',
-      folder: 'Class I–V',
-      folderColor: '#27ae60',
-      coverUrl: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.12%20PM%20(1).jpeg`,
-      media: [
-        { id: 'm7', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.12%20PM%20(1).jpeg`, title: 'Student Performers on Stage' },
-        { id: 'm8', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.09%20PM.jpeg`, title: 'Morning Assembly Speech' },
-      ],
-    },
-    {
-      id: 'album-4',
-      eventName: 'Annual Inspection Visit',
-      date: '14 Mar 2026',
-      folder: 'School-Wide',
-      folderColor: '#FBBF24',
-      coverUrl: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.13%20PM%20(1).jpeg`,
-      media: [
-        { id: 'm9', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.13%20PM%20(1).jpeg`, title: 'Annual School Inspection' },
-        { id: 'm10', type: 'image', url: `${BASE_URL}/resources/gallery/WhatsApp%20Image%202026-03-14%20at%207.29.14%20PM%20(1).jpeg`, title: 'Honored Chief Guest Arrival' },
-      ],
-    },
-  ],
-
   testimonials: [
     {
       id: 't1',
@@ -531,6 +450,6 @@ export const schoolData: SchoolData = {
     officeHoursSaturday: 'Saturday: 9:00 AM – 1:00 PM',
     mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d611.2637724439934!2d77.3932123026971!3d28.63207020012622!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sin!4v1773467446724!5m2!1sen!2sin',
     instagramUrl: 'https://www.instagram.com/n.s_academy_of_education?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==',
-    whatsappNumber: '919711616552', // Corrected for WA link
+    whatsappNumber: '9711616552', // Corrected for WA link
   },
 };
